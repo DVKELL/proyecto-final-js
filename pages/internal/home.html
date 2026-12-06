@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel de Inicio | Sistema de Gestión de Usuarios</title>
+    <link rel="stylesheet" href="../../src/output.css" />
+  </head>
+  <body
+    class="min-h-screen bg-slate-50 text-slate-800 antialiased flex flex-col justify-between selection:bg-indigo-100 selection:text-indigo-700"
+  >
+    <!-- Barra de navegación interna -->
+    <header class="w-full bg-white border-b border-slate-200">
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between"
+      >
+        <!-- Marca / Logo + Navegación principal interna -->
+        <div class="flex items-center gap-6 sm:gap-8">
+          <a href="home.html" class="flex items-center gap-2.5">
+            <div
+              class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-sm shadow-sm"
+            >
+              UG
+            </div>
+            <span class="font-semibold text-slate-900 tracking-tight text-lg"
+              >UserGuard</span
+            >
+          </a>
+
+          <nav class="hidden sm:flex items-center gap-1">
+            <a
+              href="home.html"
+              aria-current="page"
+              class="text-sm font-medium text-indigo-600 bg-indigo-50 px-3 py-2 rounded-lg transition-colors"
+            >
+              Inicio
+            </a>
+            <a
+              href="profile.html"
+              class="text-sm font-medium text-slate-600 hover:text-indigo-600 hover:bg-slate-50 px-3 py-2 rounded-lg transition-colors"
+            >
+              Mi Perfil
+            </a>
+            <a
+              id="admin-nav-link"
+              href="../admin/admin.html"
+              class="text-sm font-medium text-slate-600 hover:text-indigo-600 hover:bg-slate-50 px-3 py-2 rounded-lg transition-colors"
+            >
+              Administración
+            </a>
+          </nav>
+        </div>
+
+        <!-- Acciones de sesión -->
+        <div class="flex items-center gap-3">
+          <span
+            id="nav-user-badge"
+            class="hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200"
+          >
+            Rol: user
+          </span>
+          <button
+            type="button"
+            id="logout-btn"
+            class="text-sm font-medium text-slate-600 hover:text-rose-600 hover:bg-rose-50 px-3 py-2 rounded-lg border border-slate-200 transition-colors cursor-pointer"
+          >
+            Cerrar sesión
+          </button>
+        </div>
+      </div>
+
+      <!-- Navegación móvil secundaria -->
+      <nav
+        class="sm:hidden border-t border-slate-200 px-4 py-2 flex items-center justify-around bg-slate-50/70"
+      >
+        <a
+          href="home.html"
+          aria-current="page"
+          class="text-xs font-medium text-indigo-600 bg-indigo-50 px-3 py-1.5 rounded-lg"
+        >
+          Inicio
+        </a>
+        <a
+          href="profile.html"
+          class="text-xs font-medium text-slate-600 hover:text-indigo-600 px-3 py-1.5 rounded-lg"
+        >
+          Mi Perfil
+        </a>
+        <a
+          id="admin-nav-link-mobile"
+          href="../admin/admin.html"
+          class="text-xs font-medium text-slate-600 hover:text-indigo-600 px-3 py-1.5 rounded-lg"
+        >
+          Administración
+        </a>
+      </nav>
+    </header>
+
+    <!-- Contenido principal interno -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <!-- Alerta de retroalimentación (oculta por defecto para mostrar confirmación al cambiar rol) -->
+      <div
+        id="role-feedback"
+        role="alert"
+        class="hidden mb-6 p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 text-sm"
+      >
+        <p class="font-medium">
+          El rol de tu cuenta ha sido actualizado correctamente.
+        </p>
+      </div>
+
+      <!-- Tarjeta de bienvenida al usuario logeado -->
+      <section
+        class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-8 mb-6"
+      >
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-medium mb-4"
+        >
+          <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+          Sesión activa
+        </div>
+
+        <h1
+          class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-3"
+        >
+          ¡Bienvenido de nuevo,
+          <span id="welcome-user-name" class="text-indigo-600">Usuario</span>!
+        </h1>
+
+        <p
+          class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl"
+        >
+          Has iniciado sesión correctamente en el sistema. Desde este panel
+          puedes consultar el estado actual de tu cuenta, actualizar tu nivel de
+          permisos o dirigirte a tu perfil personal.
+        </p>
+
+        <!-- Resumen rápido de datos de la sesión -->
+        <div
+          class="mt-6 pt-6 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-4"
+        >
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+            <p class="text-xs font-medium text-slate-500 mb-1">
+              Nombre completo
+            </p>
+            <p id="user-full-name" class="text-sm font-semibold text-slate-900">
+              Carlos Mendoza
+            </p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+            <p class="text-xs font-medium text-slate-500 mb-1">
+              Correo electrónico
+            </p>
+            <p
+              id="user-email"
+              class="text-sm font-semibold text-slate-900 truncate"
+            >
+              usuario@dominio.com
+            </p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+            <p class="text-xs font-medium text-slate-500 mb-1">Rol asignado</p>
+            <span
+              id="user-current-role"
+              class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-indigo-100 text-indigo-700"
+            >
+              user
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tarjeta de actualización de rol (user <-> admin) -->
+      <section
+        class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6"
+      >
+        <div class="max-w-xl">
+          <h2 class="text-lg font-semibold text-slate-900 mb-1.5">
+            Cambiar rol de usuario
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Alterna los permisos de tu cuenta entre usuario estándar (<span
+              class="font-medium text-slate-800"
+              >user</span
+            >) y administrador (<span class="font-medium text-slate-800"
+              >admin</span
+            >) para habilitar o restringir las herramientas de gestión del
+            sistema.
+          </p>
+        </div>
+
+        <div class="shrink-0">
+          <button
+            type="button"
+            id="toggle-role-btn"
+            class="w-full sm:w-auto px-5 py-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm shadow-sm transition-colors cursor-pointer"
+          >
+            Cambiar rol a admin
+          </button>
+        </div>
+      </section>
+
+      <!-- Acceso directo a perfil -->
+      <div class="mt-6 flex items-center justify-end">
+        <a
+          href="profile.html"
+          class="text-sm font-medium text-indigo-600 hover:text-indigo-700 transition-colors"
+        >
+          Ir a mi perfil de usuario &rarr;
+        </a>
+      </div>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="w-full bg-white border-t border-slate-200 py-6">
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500"
+      >
+        <p>&copy; 2026 UserGuard. Todos los derechos reservados.</p>
+        <div class="flex items-center gap-4">
+          <a href="home.html" class="hover:text-slate-800 transition-colors"
+            >Inicio</a
+          >
+          <span class="text-slate-300">&bull;</span>
+          <a href="profile.html" class="hover:text-slate-800 transition-colors"
+            >Mi Perfil</a
+          >
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
