@@ -1,6 +1,4 @@
-// document.addEventListener("DOMContentLoaded");
-
-// Lista de cosas
+// ToDo 
 /**
  * 1. Obtener los usuarios del local storage o inicializar con un arreglo vacio ✅
  * 2. Revisar si los datos existen antes de realizar un registro ✅
@@ -9,6 +7,20 @@
  * 4. validar el contenido de cada input con regex ✅
  * 4.1 si no pasa la validacion, colocar un feedback en el help field ✅
  */
+
+// Import de regex
+import {
+  passwordPattern,
+  namePattern,
+  emailPattern,
+  regexValidation,
+} from "./regex.js";
+
+// Import de regex
+import { register } from "./ls-management.js";
+
+// Import de utilyties
+import { showMessage, validateField } from "./utilyties.js";
 
 // VARIABLES DOM
 const firstName = document.getElementById("first-name");
@@ -19,71 +31,15 @@ const confirmPassword = document.getElementById("confirm-password");
 const role = document.getElementById("role");
 const registerForm = document.getElementById("register-form");
 const formFeedback = document.getElementById("form-feedback");
-const messageContainer = document.getElementById("message-container");
-const botonSubmit = document.querySelector('button[type="submit"]');
+const messageElement = document.getElementById("message-element");
+// const botonSubmit = document.querySelector('button[type="submit"]');
 
 // const helpFields = document.querySelectorAll(".text-xs.text-slate-500");
 const formInputs = document.querySelectorAll(
   ".rounded-lg.border.border-slate-300.bg-white.text-slate-900.placeholder-slate-400.text-sm.shadow-2xs",
 );
 
-//VARIABLES REGEX
-const passwordPattern = /^(?=.*[A-Z])(?=.*[^a-zA-Z0-9\s]).{8,20}$/;
-const namePattern =
-  /^(?=.{2,}$)[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ]+(?: [a-zA-ZáéíóúÁÉÍÓÚñÑüÜ]+)*$/;
-
-const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-
 //FUNCIONES
-
-// Permite elegir un patron y un string para realizar la validacion
-const regexValidation = (pattern, str) => {
-  return pattern.test(str);
-};
-
-// Muestra un mensaje en el container
-export const showMessage = (message) => {
-  formFeedback.classList.remove("hidden");
-  messageContainer.textContent = message;
-  setTimeout(() => {
-    formFeedback.classList.add("hidden");
-    messageContainer.textContent = "";
-  }, 3000);
-};
-
-// Obtiene los usuarios que existen en LS o entrega un array vacio
-export const getUsers = () => {
-  let users = JSON.parse(localStorage.getItem("users")) || [];
-  return users;
-};
-
-export const setUsers = (users) => {
-  localStorage.setItem("users", JSON.stringify(users));
-};
-
-export const findUser = (user) => {
-  let userFound = usuarios.find((u) => u.email === user.email);
-
-  return userFound;
-};
-
-export const register = () => {
-  let userToRegister = {
-    name: firstName.value.toLowerCase().trim(),
-    lastName: lastName.value.toLowerCase().trim(),
-    email: email.value.toLowerCase().trim(),
-    password: password.value.trim(),
-    role: role.value.trim(),
-  };
-
-  if (findUser(userToRegister)) {
-    showMessage("usuario ya registrado");
-    return;
-  } else {
-    usuarios.push(userToRegister);
-    setUsers(usuarios);
-  }
-};
 
 // Elimina un estilo y agrega uno a un elemento HTML
 const classChanger = (element, lastClass, newClass) => {
@@ -91,6 +47,7 @@ const classChanger = (element, lastClass, newClass) => {
   element.classList.add(newClass);
 };
 
+// Valida el patron regex y cambia los estilos si pasa o no la validacion
 const ChangeStyleFields = (element, pattern) => {
   if (!regexValidation(pattern, element.value)) {
     classChanger(element, "border-slate-300", "border-red-500");
@@ -103,24 +60,7 @@ const ChangeStyleFields = (element, pattern) => {
   }
 };
 
-const validateField = (input, pattern, emptyMessage, invalidMessage) => {
-  const inputValue = input.value.trim();
-
-  if (inputValue === "") {
-    console.log(`el campo ${input.id} esta vacio`);
-    showMessage(emptyMessage);
-    return false;
-  }
-
-  if (!pattern.test(inputValue)) {
-    console.log(`el campo ${input.id} no comple con las validaciones`);
-    showMessage(invalidMessage);
-    return false;
-  }
-
-  return true;
-};
-
+// valida cada input para asegurarse que todo cumpla con los patrones regex
 const validateRegisterForm = () => {
   let isValid = true;
 
@@ -171,7 +111,7 @@ const validateRegisterForm = () => {
 
   if (confirmPassword.value !== password.value) {
     isValid = false;
-    showMessage("las contrasenas no coinciden");
+    showMessage("las contrasenas no coinciden", formFeedback, messageElement);
     return;
   }
 
@@ -180,7 +120,6 @@ const validateRegisterForm = () => {
 //-------------------------------
 
 // Ejecucion
-let usuarios = getUsers();
 
 // Le da un event listener a cada input para cambair los estilos dinamicamente
 formInputs.forEach((f) => {
@@ -217,8 +156,22 @@ registerForm.addEventListener("submit", (e) => {
 
   if (!formCheck) {
     return;
+  }
+
+  let userToRegister = {
+    name: firstName.value.toLowerCase().trim(),
+    lastName: lastName.value.toLowerCase().trim(),
+    email: email.value.toLowerCase().trim(),
+    password: password.value.trim(),
+    role: role.value.trim(),
+  };
+
+  const result = register(userToRegister);
+
+  if (!result.registered === true) {
+    showMessage(result.message, formFeedback, messageElement);
   } else {
-    register();
     registerForm.reset();
+    window.location.href = "./login.html";
   }
 });
