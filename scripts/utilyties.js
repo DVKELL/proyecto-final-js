@@ -11,16 +11,23 @@ export const showMessage = (message, containerMessage, element) => {
 
 // ---------- VALIDACIONES
 // Valida y muestra mensajes si el input esta vacio o si no cumple con el patron regex
-export const validateField = (input, pattern, emptyMessage, invalidMessage) => {
+export const validateField = (
+  input,
+  pattern,
+  emptyMessage,
+  invalidMessage,
+  messageContainer,
+  messageElement,
+) => {
   const inputValue = input.value.trim();
 
   if (inputValue === "") {
-    showMessage(emptyMessage, formFeedback, messageElement);
+    showMessage(emptyMessage, messageContainer, messageElement);
     return false;
   }
 
   if (!pattern.test(inputValue)) {
-    showMessage(invalidMessage, formFeedback, messageElement);
+    showMessage(invalidMessage, messageContainer, messageElement);
     return false;
   }
 

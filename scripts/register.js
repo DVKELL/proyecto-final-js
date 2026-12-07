@@ -1,4 +1,4 @@
-// ToDo 
+// ToDo
 /**
  * 1. Obtener los usuarios del local storage o inicializar con un arreglo vacio ✅
  * 2. Revisar si los datos existen antes de realizar un registro ✅
@@ -70,39 +70,50 @@ const validateRegisterForm = () => {
       namePattern,
       "El nombre es obligatorio",
       "El nombre no es valido",
+      formFeedback,
+      messageElement,
     )
   ) {
     isValid = false;
     return;
   }
+
   if (
     !validateField(
       lastName,
       namePattern,
       "El apellido es obligatorio",
       "El apellido no es valido",
+      formFeedback,
+      messageElement,
     )
   ) {
     isValid = false;
     return;
   }
+
   if (
     !validateField(
       email,
       emailPattern,
       "El correo es obligatorio",
       "El correo no es valido",
+      formFeedback,
+      messageElement,
     )
   ) {
     isValid = false;
     return;
   }
+  
   if (
     !validateField(
       password,
       passwordPattern,
       "La contraseña es obligatoria",
       "La contraseña no es válida",
+      formFeedback,
+      messageElement,
     )
   ) {
     isValid = false;

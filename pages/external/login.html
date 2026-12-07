@@ -69,15 +69,6 @@
           </p>
         </div>
 
-        <!-- Contenedor de alerta/mensaje general (listo para mostrar avisos desde tu lógica) -->
-        <div
-          id="login-feedback"
-          role="alert"
-          class="hidden mb-6 p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-sm"
-        >
-          <p class="font-medium">Correo o contraseña incorrectos.</p>
-        </div>
-
         <!-- Formulario de login -->
         <form
           id="login-form"
@@ -168,6 +159,15 @@
           </div>
         </form>
 
+        <!-- Contenedor de alerta/mensaje general (listo para mostrar avisos desde tu lógica) -->
+        <div
+          id="login-feedback"
+          role="alert"
+          class="hidden mt-6 p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-sm"
+        >
+          <p class="font-medium" id="message-element"></p>
+        </div>
+
         <!-- Enlace hacia registro -->
         <div class="mt-6 pt-6 border-t border-slate-200 text-center">
           <p class="text-sm text-slate-600">
@@ -200,5 +200,6 @@
         </div>
       </div>
     </footer>
+    <script type="module" src="../../scripts/login.js"></script>
   </body>
 </html>
