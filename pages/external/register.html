@@ -70,15 +70,6 @@
           </p>
         </div>
 
-        <!-- Contenedor de alerta/mensaje general (listo para mostrar avisos desde tu lógica) -->
-        <div
-          id="form-feedback"
-          role="alert"
-          class="hidden mb-6 p-4 rounded-xl border text-sm"
-        >
-          <p class="font-medium" id="message-container"></p>
-        </div>
-
         <!-- Formulario de registro -->
         <form
           id="register-form"
@@ -173,7 +164,7 @@
               Contraseña <span class="text-rose-600" aria-hidden="true">*</span>
             </label>
             <input
-              type="password"
+              type="text"
               id="password"
               name="password"
               placeholder="Crea una contraseña segura"
@@ -199,7 +190,7 @@
               <span class="text-rose-600" aria-hidden="true">*</span>
             </label>
             <input
-              type="password"
+              type="text"
               id="confirm-password"
               name="confirmPassword"
               placeholder="Repite tu contraseña"
@@ -248,7 +239,14 @@
             </button>
           </div>
         </form>
-
+        <!-- Contenedor de alerta/mensaje general (listo para mostrar avisos desde tu lógica) -->
+        <div
+          id="form-feedback"
+          role="alert"
+          class="hidden bg-red-100 text-red-900 mt-6 p-4 rounded-xl border text-sm"
+        >
+          <p class="font-medium" id="message-container"></p>
+        </div>
         <!-- Enlace hacia login -->
         <div class="mt-6 pt-6 border-t border-slate-200 text-center">
           <p class="text-sm text-slate-600">
