@@ -113,5 +113,5 @@ loginForm.addEventListener("submit", (e) => {
 
       window.location.href = "../internal/home.html";
     }
-  }, 2300);
+  }, 1300);
 });

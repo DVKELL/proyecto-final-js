@@ -45,7 +45,7 @@ export const register = (userToRegister) => {
 };
 
 const setCookie = (user) => {
-  document.cookie = `currentEmail=${user.email}; max-age=50; path=/`;
+  document.cookie = `currentEmail=${user.email}; max-age=7200; path=/`;
 };
 
 export const getCurrentCookie = () => {

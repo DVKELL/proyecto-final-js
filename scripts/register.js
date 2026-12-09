@@ -170,8 +170,8 @@ registerForm.addEventListener("submit", (e) => {
   }
 
   let userToRegister = {
-    name: firstName.value.toLowerCase().trim(),
-    lastName: lastName.value.toLowerCase().trim(),
+    name: firstName.value.trim(),
+    lastName: lastName.value.trim(),
     email: email.value.toLowerCase().trim(),
     password: password.value.trim(),
     role: role.value.trim(),
