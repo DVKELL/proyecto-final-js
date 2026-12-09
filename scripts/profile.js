@@ -3,6 +3,7 @@ import { authVerification } from "./auth.js";
 import {
   findUser,
   getCurrentCookie,
+  setCookie,
   setUsers,
   logout,
 } from "./ls-management.js";
@@ -104,27 +105,16 @@ const validateProfileForm = () => {
   return isValid;
 };
 
-// const dataUpdate = (firstName, lastName, email, password) => {
-//   let { userFound, users } = findUser(getCurrentCookie());
-
-//   userFound.name = firstName;
-//   userFound.lastName = lastName;
-//   userFound.email = email.toLowerCase();
-//   userFound.password = password;
-
-//   console.log(users);
-
-//   setUsers(users);
-// };
-
 // Evita el ingreso de usuarios no logedos
 
-authVerification();
+authVerification("user");
 
 let { userFound, users } = findUser(getCurrentCookie());
 
 // Escribe los datos del usuario en el formulario
 document.addEventListener("DOMContentLoaded", () => {
+  console.log(userFound);
+
   // Vista de administracion solo para admins
   if (userFound.role === "admin") {
     adminNavLink.classList.remove("hidden");
@@ -160,6 +150,7 @@ profileForm.addEventListener("submit", (e) => {
     profileMessageP,
   );
 
+  setCookie(userFound);
   setUsers(users);
 
   setTimeout(() => {

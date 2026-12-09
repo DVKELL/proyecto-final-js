@@ -45,7 +45,7 @@ const toggleRole = (user, users) => {
 
 // EJECUCION
 //** Preguntar si es mala practica llamar a 2 DOMContentLoaded */
-authVerification();
+authVerification("user");
 
 // Actualiza los datos del usuario al cargar la pagina
 document.addEventListener("DOMContentLoaded", () => {

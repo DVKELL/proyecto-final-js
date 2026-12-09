@@ -44,7 +44,7 @@ export const register = (userToRegister) => {
   }
 };
 
-const setCookie = (user) => {
+export const setCookie = (user) => {
   document.cookie = `currentEmail=${user.email}; max-age=7200; path=/`;
 };
 
@@ -53,6 +53,7 @@ export const getCurrentCookie = () => {
     .split("; ")
     .find((row) => row.startsWith("currentEmail="))
     ?.split("=")[1];
+
   return currentCookie;
 };
 
