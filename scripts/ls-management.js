@@ -11,17 +11,16 @@ export const setUsers = (users) => {
 
 // Busca un usuario por su correo en el LS
 export const findUser = (email) => {
+  /* Funciona porque:
+  Al hacer find y luego exportar tanto el objeto encontrado como todo el array
+  las modificaciones se guardaran en el array original
+  */
+
   let users = getUsers();
   let userFound = users.find((u) => u.email === email);
 
   return { userFound, users };
 };
-
-// const findUserByEmail = (email) => {
-//   let users = getUsers();
-//   let user = users.find((u) => u.email === email);
-//   return { user, users };
-// };
 
 // Guarda al usuario en el LS y redirige al login
 export const register = (userToRegister) => {

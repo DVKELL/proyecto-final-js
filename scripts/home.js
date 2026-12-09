@@ -28,13 +28,8 @@ const changeTextToggleBtn = (role) => {
   }
 };
 
-// Funcion para cambiar el role del usuario
+// Funcion para cambiar el role del usuario y lo actualizarlo en local storage
 const toggleRole = (user, users) => {
-  /* Funciona porque:
-  Al hacer find y luego actualizar el role del objeto encontrado, 
-  se modifica el array original de una vez
-  */
-
   if (user.role === "admin") {
     user.role = "user";
   } else {
