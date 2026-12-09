@@ -1,11 +1,12 @@
 // IMPORT DE LS-MANAGEMENT
 import {
-  getUsers,
   setUsers,
   getCurrentCookie,
   logout,
   findUser,
 } from "./ls-management.js";
+
+import { authVerification } from "./auth.js";
 
 // VARIABLES DOM
 const welcomeSpan = document.getElementById("welcome-user-name");
@@ -43,6 +44,8 @@ const toggleRole = (user, users) => {
 };
 
 // EJECUCION
+//** Preguntar si es mala practica llamar a 2 DOMContentLoaded */
+authVerification();
 
 // Actualiza los datos del usuario al cargar la pagina
 document.addEventListener("DOMContentLoaded", () => {
