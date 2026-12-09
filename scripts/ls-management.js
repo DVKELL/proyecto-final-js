@@ -1,35 +1,43 @@
 // Obtiene los usuarios que existen en LS o entrega un array vacio
-const getUsers = () => {
+export const getUsers = () => {
   let users = JSON.parse(localStorage.getItem("users")) || [];
   return users;
 };
 
 // Escribe a los usuarios en el LS
-const setUsers = (users) => {
+export const setUsers = (users) => {
   localStorage.setItem("users", JSON.stringify(users));
 };
 
 // Busca un usuario por su correo en el LS
-const findUser = (user) => {
-  let usuarios = getUsers();
-  let userFound = usuarios.find((u) => u.email === user.email);
+export const findUser = (email) => {
+  let users = getUsers();
+  let userFound = users.find((u) => u.email === email);
 
-  return userFound;
+  return { userFound, users };
 };
+
+// const findUserByEmail = (email) => {
+//   let users = getUsers();
+//   let user = users.find((u) => u.email === email);
+//   return { user, users };
+// };
 
 // Guarda al usuario en el LS y redirige al login
 export const register = (userToRegister) => {
-  let usuarios = getUsers();
+  // let usuarios = getUsers();
   let response = { message: "", registered: false };
 
-  if (findUser(userToRegister)) {
+  let { userFound, users } = findUser(userToRegister.email);
+
+  if (userFound) {
     return (response = {
       message: "usuario ya registrado",
       registered: false,
     });
   } else {
-    usuarios.push(userToRegister);
-    setUsers(usuarios);
+    users.push(userToRegister);
+    setUsers(users);
     return (response = {
       message: "usuario registrado correctamente",
       registered: true,
@@ -61,6 +69,11 @@ export const login = (user) => {
   } else {
     return "Usuario o Contraseña invalido";
   }
+};
+
+export const logout = () => {
+  document.cookie = `currentEmail=; path=/;`;
+  window.location.href = "../external/login.html";
 };
 
 // Si existe una cookie, redirige al panel de usuario

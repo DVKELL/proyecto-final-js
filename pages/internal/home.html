@@ -44,7 +44,7 @@
             <a
               id="admin-nav-link"
               href="../admin/admin.html"
-              class="text-sm font-medium text-slate-600 hover:text-indigo-600 hover:bg-slate-50 px-3 py-2 rounded-lg transition-colors"
+              class="hidden text-sm font-medium text-slate-600 hover:text-indigo-600 hover:bg-slate-50 px-3 py-2 rounded-lg transition-colors"
             >
               Administración
             </a>
@@ -54,10 +54,9 @@
         <!-- Acciones de sesión -->
         <div class="flex items-center gap-3">
           <span
-            id="nav-user-badge"
             class="hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200"
           >
-            Rol: user
+            Rol <span id="nav-user-badge"></span>
           </span>
           <button
             type="button"
@@ -124,7 +123,7 @@
           class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-3"
         >
           ¡Bienvenido de nuevo,
-          <span id="welcome-user-name" class="text-indigo-600">Usuario</span>!
+          <span id="welcome-user-name" class="text-indigo-600"></span>!
         </h1>
 
         <p
@@ -143,9 +142,10 @@
             <p class="text-xs font-medium text-slate-500 mb-1">
               Nombre completo
             </p>
-            <p id="user-full-name" class="text-sm font-semibold text-slate-900">
-              Carlos Mendoza
-            </p>
+            <p
+              id="user-full-name"
+              class="text-sm font-semibold text-slate-900"
+            ></p>
           </div>
 
           <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
@@ -155,9 +155,7 @@
             <p
               id="user-email"
               class="text-sm font-semibold text-slate-900 truncate"
-            >
-              usuario@dominio.com
-            </p>
+            ></p>
           </div>
 
           <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
@@ -166,7 +164,6 @@
               id="user-current-role"
               class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-indigo-100 text-indigo-700"
             >
-              user
             </span>
           </div>
         </div>
@@ -196,9 +193,7 @@
             type="button"
             id="toggle-role-btn"
             class="w-full sm:w-auto px-5 py-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm shadow-sm transition-colors cursor-pointer"
-          >
-            Cambiar rol a admin
-          </button>
+          ></button>
         </div>
       </section>
 
@@ -230,5 +225,6 @@
         </div>
       </div>
     </footer>
+    <script type="module" src="../../scripts/home.js"></script>
   </body>
 </html>
