@@ -19,8 +19,8 @@ import {
 // Import de regex
 import { register } from "./ls-management.js";
 
-// Import de utilyties
-import { showMessage, validateField } from "./utilyties.js";
+// Import de utils
+import { showMessage, validateField } from "./utils.js";
 
 // VARIABLES DOM
 const firstName = document.getElementById("first-name");
@@ -105,7 +105,7 @@ const validateRegisterForm = () => {
     isValid = false;
     return;
   }
-  
+
   if (
     !validateField(
       password,

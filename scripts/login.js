@@ -2,7 +2,7 @@
 import { login, getCurrentCookie, cookieValidation } from "./ls-management.js";
 
 // Import de utilityes
-import { showMessage, validateField } from "./utilyties.js";
+import { showMessage, validateField } from "./utils.js";
 
 // Import de regex
 import { passwordPattern, emailPattern } from "./regex.js";
@@ -16,7 +16,7 @@ const messageElement = document.getElementById("message-element");
 
 const rememberCheckBox = document.getElementById("remember-me");
 
-// FUNCIONES input, pattern, emptyMessage, invalidMessage
+// FUNCIONES
 const validateLoginForm = () => {
   let isValid = true;
 
