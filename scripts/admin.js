@@ -1,5 +1,11 @@
 // IMPORTS
-import { getUsers, findUser, register, setUsers } from "./ls-management.js";
+import {
+  getUsers,
+  findUser,
+  register,
+  setUsers,
+  logout,
+} from "./ls-management.js";
 
 import { authVerification } from "./auth.js";
 
@@ -21,6 +27,7 @@ const adminLastName = document.getElementById("admin-last-name");
 const adminEmail = document.getElementById("admin-email");
 const adminPassword = document.getElementById("admin-password");
 const adminRole = document.getElementById("admin-role");
+const logoutBtn = document.getElementById("logout-btn");
 
 // VARIABLES DEL MODAL
 const modal = document.getElementById("edit-user-modal");
@@ -330,4 +337,4 @@ modalEditForm.addEventListener("submit", (e) => {
   window.location.reload();
 });
 
-//Crear elemento HTML fuera del foreach y luego incrustarlo ya creado
+logoutBtn.addEventListener("click", () => logout());
