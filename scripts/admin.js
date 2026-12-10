@@ -1,5 +1,5 @@
 // IMPORTS
-import { getUsers, findUser, register } from "./ls-management.js";
+import { getUsers, findUser, register, setUsers } from "./ls-management.js";
 
 import { authVerification } from "./auth.js";
 
@@ -25,6 +25,18 @@ const adminRole = document.getElementById("admin-role");
 // VARIABLES DEL MODAL
 const modal = document.getElementById("edit-user-modal");
 const CloseModalBtn = document.getElementById("close-edit-modal-btn");
+const modalFirstName = document.getElementById("modal-edit-first-name");
+const modalLastName = document.getElementById("modal-edit-last-name");
+const modalEmail = document.getElementById("modal-edit-email");
+const modalPassword = document.getElementById("modal-edit-password");
+const modalRole = document.getElementById("modal-edit-role");
+const modalEditForm = document.getElementById("modal-edit-user-form");
+
+const modalFeedback = document.getElementById("modal-feedback");
+const modalFeedbackMeesage = document.getElementById("modal-feedback-message");
+
+//VARIABLES GLOBALES
+let emailUserToUpdate = "";
 
 // FUNCIONES
 const usersCount = () => {
@@ -44,7 +56,73 @@ const usersCount = () => {
   return usersTotal;
 };
 
-// Valida el formulario antes de registrar al usuario
+// Valida el formulario del modal antes de actualizar al usuario
+const validateModalForm = () => {
+  let isValid = true;
+
+  if (
+    !validateField(
+      modalFirstName,
+      namePattern,
+      "El nombre es obligatorio",
+      "El nombre no es valido",
+      modalFeedback,
+      modalFeedbackMeesage,
+    )
+  ) {
+    isValid = false;
+    return;
+  }
+
+  if (
+    !validateField(
+      modalLastName,
+      namePattern,
+      "El apellido es obligatorio",
+      "El apellido no es valido",
+      modalFeedback,
+      modalFeedbackMeesage,
+    )
+  ) {
+    isValid = false;
+    return;
+  }
+
+  if (
+    !validateField(
+      modalEmail,
+      emailPattern,
+      "El correo es obligatorio",
+      "El correo no es valido",
+      modalFeedback,
+      modalFeedbackMeesage,
+    )
+  ) {
+    isValid = false;
+    return;
+  }
+
+  if (modalPassword.value === "") {
+    isValid = true;
+  } else {
+    if (
+      !validateField(
+        modalPassword,
+        passwordPattern,
+        "la contraseña es obligatoria",
+        "la contraseña no es valida",
+        modalFeedback,
+        modalFeedbackMeesage,
+      )
+    ) {
+      isValid = false;
+      return;
+    }
+  }
+
+  return isValid;
+};
+
 const validateAdminForm = () => {
   let isValid = true;
 
@@ -107,11 +185,52 @@ const validateAdminForm = () => {
   return isValid;
 };
 
+const deleteUser = (email) => {
+  let cleanEmail = email.split("-")[1];
+  let { userFound, users } = findUser(cleanEmail);
+  let newUsers = users.filter((u) => u.email !== userFound.email);
+  setUsers(newUsers);
+  window.location.reload();
+};
+
+const loadModal = (email) => {
+  modal.classList.remove("hidden");
+
+  let cleanEmail = email.split("-")[1];
+
+  let { userFound } = findUser(cleanEmail);
+  modalFirstName.value = userFound.name;
+  modalLastName.value = userFound.lastName;
+  modalEmail.value = userFound.email;
+  modalRole.value = userFound.role;
+
+  emailUserToUpdate = cleanEmail;
+  return emailUserToUpdate;
+};
+
+const updateUser = (email, userToUpdate) => {
+  let { userFound, users } = findUser(email);
+
+  userFound.name = userToUpdate.name;
+  userFound.lastName = userToUpdate.lastName;
+  userFound.email = userToUpdate.email;
+
+  if (userToUpdate.password !== "") {
+    userFound.password = userToUpdate.password;
+  }
+  userFound.role = userToUpdate.role;
+
+  setUsers(users);
+
+  modal.classList.add("hidden");
+};
+
 // Ejecucion
 authVerification("admin");
 
 document.addEventListener("DOMContentLoaded", () => {
   let users = usersCount();
+
   usersTableBody.innerHTML = "";
 
   users.forEach((u) => {
@@ -134,12 +253,14 @@ document.addEventListener("DOMContentLoaded", () => {
     <td class="py-4 px-5 text-right whitespace-nowrap">
       <div class="inline-flex items-center gap-2">
         <button
+          id=update-${u.email}
           type="button"
           class="edit-user-btn px-3 py-1.5 rounded-lg text-xs font-medium text-indigo-600 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer"
-        >
+          >
           Editar
         </button>
         <button
+          id=delete-${u.email}
           type="button"
           class="delete-user-btn px-3 py-1.5 rounded-lg text-xs font-medium text-rose-600 bg-rose-50 hover:bg-rose-100 transition-colors cursor-pointer"
         >
@@ -178,3 +299,35 @@ adminForm.addEventListener("submit", (e) => {
 CloseModalBtn.addEventListener("click", () => {
   modal.classList.add("hidden");
 });
+
+usersTableBody.addEventListener("click", (e) => {
+  if (e.target.id.includes("delete")) {
+    deleteUser(e.target.id);
+  }
+
+  if (e.target.id.includes("update")) {
+    loadModal(e.target.id);
+  }
+});
+
+modalEditForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  let validation = validateModalForm();
+
+  if (!validation) return;
+
+  let userToUpdate = {
+    name: modalFirstName.value,
+    lastName: modalLastName.value,
+    email: modalEmail.value,
+    password: modalPassword.value,
+    role: modalRole.value,
+  };
+
+  updateUser(emailUserToUpdate, userToUpdate);
+
+  window.location.reload();
+});
+
+//Crear elemento HTML fuera del foreach y luego incrustarlo ya creado
